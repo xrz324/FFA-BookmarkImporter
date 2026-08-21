@@ -1,0 +1,80 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Package and release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Validate module
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f module.prop
+          test -f action.sh
+          sh -n action.sh customize.sh ffa-bookmark-importer.sh migrate-config.sh uninstall.sh
+
+      - name: Package module
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          artifact_name="ffabi-${GITHUB_REF_NAME}.zip"
+          artifact="${RUNNER_TEMP}/${artifact_name}"
+
+          chmod 0755 \
+            action.sh \
+            customize.sh \
+            ffa-bookmark-importer.sh \
+            migrate-config.sh \
+            uninstall.sh
+
+          find . -type f \
+            ! -path './.git/*' \
+            ! -path './.github/*' \
+            ! -path './dist/*' \
+            ! -name '*.zip' \
+            ! -name 'README.md' \
+            ! -name 'README_zh-CN.md' \
+            -printf '%P\n' |
+            LC_ALL=C sort |
+            zip -9 "${artifact}" -@
+
+          entries="$(unzip -Z1 "${artifact}")"
+          grep -Fxq 'module.prop' <<<"${entries}"
+          grep -Fxq 'ffa-bookmark-importer.sh' <<<"${entries}"
+          if grep -Eq '(^|/)(README(_zh-CN)?\.md|\.github)(/|$)' <<<"${entries}"; then
+            echo "Excluded files found in release archive" >&2
+            exit 1
+          fi
+          unzip -tqq "${artifact}"
+
+          echo "artifact=${artifact}" >> "${GITHUB_OUTPUT}"
+          echo "artifact_name=${artifact_name}" >> "${GITHUB_OUTPUT}"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFACT: ${{ steps.package.outputs.artifact }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" "${ARTIFACT}" \
+            --verify-tag \
+            --generate-notes \
+            --title "FFA Bookmark Importer ${GITHUB_REF_NAME}"
