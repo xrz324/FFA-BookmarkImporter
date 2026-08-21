@@ -1,6 +1,6 @@
 # FFA Bookmark Importer
 
-[English](README.md) | [简体中文](README_zh-CN.md)
+English | [简体中文](README_zh-CN.md)
 
 This is a KernelSU module that can also be used as a standalone script. It
 imports bookmarks from an HTML file into the corresponding database of Firefox

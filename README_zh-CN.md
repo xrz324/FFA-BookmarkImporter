@@ -1,6 +1,6 @@
 # FFA Bookmark Importer
 
-[English](README.md) | [简体中文](README_zh-CN.md)
+[English](README.md) | 简体中文
 
 这是一个 KernelSU 模块，亦可作独立脚本使用，用于将 HTML 格式的书签文件导入 Android 版 Firefox 及其衍生版本的对应数据库。
 
