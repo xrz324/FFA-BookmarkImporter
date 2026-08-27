@@ -1,5 +1,7 @@
 # FFA Bookmark Importer
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
 [English](README.md) | 简体中文
 
 这是一个 KernelSU 模块，亦可作独立脚本使用，用于将 HTML 格式的书签文件导入 Android 版 Firefox 及其衍生版本的对应数据库。
@@ -40,7 +42,5 @@
 - Firefox Places 数据库 schema 版本 20。
 
 ## 许可证
-
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 本项目基于 [GNU General Public License v3.0](LICENSE) 发布。

@@ -1,5 +1,7 @@
 # FFA Bookmark Importer
 
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
 English | [简体中文](README_zh-CN.md)
 
 This is a KernelSU module that can also be used as a standalone script. It
@@ -48,7 +50,5 @@ configuration and retained backups.
 - Firefox Places database schema version 20.
 
 ## License
-
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 This project is licensed under the [GNU General Public License v3.0](LICENSE).
