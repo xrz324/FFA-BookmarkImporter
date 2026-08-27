@@ -37,4 +37,10 @@
 
 - KernelSU 及其衍生作品。
 - 设备上存在可用的 `sqlite3` 命令。
-- FirefoxPlaces 数据库 schema 版本 20。
+- Firefox Places 数据库 schema 版本 20。
+
+## 许可证
+
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
+本项目基于 [GNU General Public License v3.0](LICENSE) 发布。
